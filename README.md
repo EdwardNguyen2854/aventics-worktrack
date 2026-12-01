@@ -12,6 +12,8 @@ docs: ./docs
 
 <div align="center">
 
+# Aventics WorkTrack
+
 **Aventics Suite · internal engineering work management**
 
 [![version](https://img.shields.io/badge/version-0.5.0-007bc0)](CHANGELOG.md)
@@ -21,8 +23,6 @@ docs: ./docs
 [![docs](https://img.shields.io/badge/docs-./docs-2e3033)](docs/)
 
 </div>
-
-# Aventics WorkTrack
 
 A standalone application for **Task Tracking**, **Timesheet**, **Estimation & Effort Lookup**, **Performance Analytics**, and **Team Capacity**. React + TypeScript, Node/Fastify API, SQLite, with browser access and an optional Electron desktop shell. No client-side database access.
 
