@@ -206,14 +206,14 @@ npm run test:desktop
 npm run package:desktop
 ```
 
-## Source repository rename
+## Repository
 
-Product name and manifest have been updated to **Aventics WorkTrack** (desired repository: `EdwardNguyen2854/aventics-worktrack`). The owner must rename the existing repository under GitHub **Settings → General → Repository name**. GitHub normally redirects existing clone URLs, but update your local `origin` after renaming:
+Source: `https://github.com/EdwardNguyen2854/aventics-worktrack`. The repository was renamed from `aventics-timesheet`; GitHub redirects the old URL, but update any existing clone:
 
 ```powershell
 git remote set-url origin https://github.com/EdwardNguyen2854/aventics-worktrack.git
 ```
 
-Do not create a second independent copy: rename the existing repository to preserve history, issues and Actions.
+Do not create a second independent copy: keep the renamed repository to preserve history, issues and Actions.
 
 This app is a development build, not yet production-certified for company-wide use. Before broad rollout, complete corporate SSO, documented restore rehearsals, sustained concurrency testing, security review and large-dataset browser performance acceptance.

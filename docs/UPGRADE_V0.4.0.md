@@ -45,5 +45,5 @@ Note: The admin backup implementation copies SQLite files sequentially using SQL
 
 - CI (`main` and `release/**`) uses a synthetic dataset, not the actual internal server database.
 - Corporate SSO, independent penetration testing, and large real-data performance tests are not yet complete.
-- The source repo currently remains named `aventics-timesheet` until the repository owner renames it through GitHub Settings.
+- The repository was renamed to `aventics-worktrack`; GitHub redirects the previous clone URL.
 - Bulk imports across engineer SQLite files are journaled and backed up, but not one atomic transaction across all engineer databases.
