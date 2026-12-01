@@ -1,9 +1,9 @@
 # Internal server deployment checklist
 
 1. Provision dedicated Windows/Linux server and firewall allow-list (internal LAN/VPN only). Do not expose the API directly to the Internet.
-2. Install Node 22+ and a package mirror; run `npm ci` after generating/committing a lock file, or `npm install` on first setup.
-3. Set environment root `.env` with server-local absolute `DATA_ROOT`, `BOOTSTRAP_ADMIN_PASSWORD`, `HOST=127.0.0.1`, `PORT=4177`, `SESSION_SECURE=true`.
-4. `npm run build`, then start with a process manager as a single instance; only it can access SQLite files.
+2. Install Node 22+ and a package mirror; run `npm ci` (the lockfile is committed) for reproducible installs, or `npm install` to refresh it.
+3. Set environment root `.env` with server-local absolute `DATA_ROOT`, `BOOTSTRAP_ADMIN_PASSWORD`, `HOST=127.0.0.1`, `PORT=4177`, `SESSION_SECURE=true`. Keep `DATA_ROOT` on a local disk attached to the API host — never an SMB/UNC share and never a second writer process. Never place `DATA_ROOT`, workbook archives, rate JSON, `.env` or logs inside the Git repository or the web root.
+4. `npm run build`, then start with `npm start` (`node apps/server/dist/index.js`) under a process manager as a single instance; only it can access SQLite files.
 5. Front with HTTPS IIS/Caddy/nginx proxy and valid internal TLS certificate. Never serve raw port 4177 to untrusted clients.
 6. Check `GET /api/health`, sign in, create a user, import sample tasks, import sample efforts, export round-trip, test a member denied access to another's records.
 7. Set restricted NTFS/Unix ACLs for data root, backups and service account; do not let web clients access SQLite directly.

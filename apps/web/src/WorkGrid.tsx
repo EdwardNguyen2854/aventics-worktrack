@@ -136,6 +136,7 @@ export function WorkGrid({days, rows, userNames, dailyTotals, valueAt, editable,
             style={{left: positionOf(dayIndex), width: DAY_WIDTH}}>{hours ? fmtHours(hours) : '·'}</div>;})}
         </div>
       </div>
+      {!rows.length && <div className="empty" style={{position:'absolute',left:0,top:HEADER_HEIGHT,width:'100%',padding:'28px 16px',textAlign:'center'}}>No effort logged for this period. Log effort or switch period.</div>}
       {visibleRows.map(({item, rowIndex}) => <div role="row" key={item.key} className="wt-grid-body-row" style={{top: HEADER_HEIGHT + rowIndex * ROW_HEIGHT, width: gridWidth, height: ROW_HEIGHT}}>
         {meta([<strong>{userNames.get(item.userId) || item.userId}</strong>, <span title={item.status}>{item.status}</span>, item.taskId ? <button className="wt-task-link" title="Open Task Workspace" onClick={() => onTaskOpen?.(item.taskId)}>{item.taskId}</button> : item.kind, item.role, <strong>{fmtHours(item.entries.reduce((n, e) => n + e.hours, 0))}</strong>], 'wt-meta-body')}
         {visibleDays.map(({date, dayIndex}) => {const hours = valueAt(item, date); const selected = selection && between(rowIndex, selection.start.row, selection.end.row) && between(dayIndex, selection.start.day, selection.end.day);

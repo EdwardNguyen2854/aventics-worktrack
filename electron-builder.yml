@@ -1,0 +1,28 @@
+appId: aventics.worktrack
+productName: Aventics WorkTrack
+executableName: Aventics WorkTrack
+copyright: Aventics
+directories:
+  output: build/desktop
+  buildResources: resources
+files:
+  - package.json
+  - desktop/**
+  - resources/icon.ico
+  - resources/icon.png
+  - apps/server/package.json
+  - "!**/*.map"
+extraResources:
+  - from: build/desktop-runtime
+    to: runtime
+npmRebuild: false
+asar: true
+win:
+  icon: resources/icon.ico
+  target:
+    - target: portable
+      arch:
+        - x64
+portable:
+  artifactName: Aventics-WorkTrack-${version}-portable.${ext}
+  requestExecutionLevel: user
