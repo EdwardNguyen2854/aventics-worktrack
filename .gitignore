@@ -17,6 +17,7 @@ backups/
 test-results/
 playwright-report/
 blob-report/
+build/
 *.log
 .DS_Store
 .agents/

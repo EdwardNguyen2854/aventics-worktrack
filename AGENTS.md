@@ -49,14 +49,15 @@ npm run build
 npm start
 npm run desktop
 npm run test:desktop
+npm run package:desktop
 ```
 
 ## Release
 
 - Kind: `web`; production entry point `node apps/server/dist/index.js` behind reverse proxy.
-- An Electron desktop distribution is permitted as a separate app-owned package. Until implemented and verified, the existing descriptor remains `web`; do not claim desktop packaging or certification. Desktop clients connect to a configurable API endpoint and preserve the single-server DATA_ROOT and single-writer rules.
-- Node.js is still an external runtime in this development package; not yet a standalone certified portable distribution.
-- Future release must package Node runtime, hash artifact, preserve external DATA_ROOT, retain rollback version, and pass suite certification.
+- An Electron desktop distribution ships as a separate app-owned package via `npm run package:desktop`: a self-contained portable `.exe` with the Electron shell, web UI, API and a bundled Node runtime. The packaging script verifies the staged server and SQLite with that runtime and records the artifact SHA-256. The desktop package connects to a configurable API endpoint and preserves the single-server DATA_ROOT and single-writer rules.
+- The portable package is unsigned and not suite-certified; do not claim code signing or certification. The `component.json`/manifest descriptors still describe the web service; the browser deployment remains fully supported.
+- A release must keep the artifact hash, replace the previous package only after verifying the new one, preserve an external DATA_ROOT, retain the previous version for rollback, and pass suite certification.
 - Always keep internal server paths and update destinations configurable.
 
 ## Definition of done

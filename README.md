@@ -4,7 +4,7 @@ language: [en]
 tags: [aventics, worktrack, timesheet, estimation, sqlite, fastify, react]
 component_id: aventics.worktrack
 component_type: app
-version: 0.4.0
+version: 0.5.0
 maturity: incubating
 platform: windows
 docs: ./docs
@@ -14,7 +14,7 @@ docs: ./docs
 
 **Aventics Suite · internal engineering work management**
 
-[![version](https://img.shields.io/badge/version-0.4.0-007bc0)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.5.0-007bc0)](CHANGELOG.md)
 [![maturity](https://img.shields.io/badge/maturity-incubating-f5a800)](aventics.manifest.json)
 [![host](https://img.shields.io/badge/host-web-18837e)](component.json)
 [![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-bfc3c7)](#quick-start)
@@ -109,7 +109,16 @@ Open http://127.0.0.1:5173 for development (`npm run dev`). The production API s
 Double-click `run-desktop.bat` or run `npm run build` followed by `npm run desktop`.
 The batch launcher installs missing dependencies and rebuilds current sources.
 Node.js 22+ and an initial network connection for npm/Electron downloads are required.
-This is a development launcher, not a packaged installer.
+
+### Portable Windows package
+
+`npm run package:desktop` produces a single self-contained executable at `build/desktop/Aventics-WorkTrack-<version>-portable.exe`. It bundles the Electron shell, the built web UI, the API and a Node.js runtime, so the target machine does not need Node.js installed.
+
+- The script installs the API's production dependencies for the bundled runtime, starts that staged server and verifies `/api/health` plus a real login before packaging. A failed check aborts the build.
+- It writes `Aventics-WorkTrack-<version>-portable.exe.sha256` and `build-manifest.json` (version, artifact hash, bundled Node version, build time) next to the artifact.
+- First run stores data in `%APPDATA%\Aventics WorkTrack\data`. Configure the package with `worktrack.env` beside the executable (or in `%APPDATA%\Aventics WorkTrack\worktrack.env`). It accepts the same keys as `.env`: `DATA_ROOT`, `PORT`, `BOOTSTRAP_ADMIN_PASSWORD`, `SESSION_SECURE`, `WORKTRACK_SERVER_URL`. Process environment variables win over the file, and the file wins over defaults.
+- The package is unsigned, so Windows SmartScreen may warn on first launch, and it is not yet suite-certified. Back up `DATA_ROOT` before upgrading.
+- The bundled runtime is the build machine's `node.exe`; its version is recorded in the build manifest, and the API dependencies are installed for that exact Node ABI.
 
 The desktop title bar follows Aventics Product Scraper: a 32 px draggable File / Edit / View / Help menu, sidebar toggle, page-history controls and native window buttons. Browser mode has no desktop title bar. The original calendar-and-clock icon is supplied as SVG, PNG and a multi-resolution Windows ICO in `resources/`.
 To recreate the Windows desktop shortcut, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-desktop-shortcut.ps1`.
@@ -117,10 +126,10 @@ To regenerate the raster icons, run `npx electron scripts/build-icon.cjs`.
 
 - Configure `.env` before first local launch: choose an absolute, server-local `DATA_ROOT` and a secure bootstrap password. Startup may migrate databases; back them up first.
 - For team use, set `WORKTRACK_SERVER_URL=https://your-internal-server` in `.env` or the environment. The desktop connects to that API without starting a second server or creating local engineer databases.
-- Without that setting, the launcher reuses a healthy WorkTrack API on the configured local `PORT`, or starts one bound to loopback. Closing Electron stops only the API process this launcher started; existing servers are left running.
-- Before opening SQLite, every API acquires an OS-owned loopback lease derived from `DATA_ROOT`. A second writer is rejected even on another API port. Lease-port collisions fail closed; this guard assumes one canonical absolute data path, not alternative symlink aliases. An owned API failure closes the desktop with an error in the launcher console.
+- Without that setting, the development launcher reuses a healthy WorkTrack API on the configured local `PORT`, or starts one bound to loopback. Closing Electron stops only the API process this launcher started; existing servers are left running. The packaged executable starts and stops its own bundled API.
+- Before opening SQLite, every API acquires an OS-owned writer lease derived from `DATA_ROOT` (a Windows named pipe, a Linux abstract socket, or a socket file elsewhere). A second writer is rejected even on another API port, and the lease is released automatically after a crash. The guard assumes one canonical absolute data path, not alternative symlink aliases. An owned API failure closes the desktop with an error.
 - The renderer has no Node access, uses context isolation and sandboxing, and blocks external navigation, popups and permission requests. Remote origins require HTTPS.
-- `npm start` and standalone browser access are unchanged. The existing `component.json` still describes the web service.
+- `npm start` and standalone browser access are unchanged. The existing `component.json` still describes the web service; the desktop package is app-owned and separate.
 
 - **Web client** (`apps/web`): React + TypeScript/Vite, virtualized Timesheet grid and Task Tracking register.
 - **API** (`apps/server`): Fastify service that owns all SQLite access, authentication, authorization, import/export and backups.
@@ -169,6 +178,7 @@ Re-imports update matching daily records. Dates without positive effort are not 
 
 ## Version history
 
+- **0.5.0** (2026-12-01): self-contained Windows desktop package, Product Scraper-style title bar and app icon, OS-owned DATA_ROOT writer lease.
 - **0.4.0** (2026-11-17): virtualized full-year Timesheet, Task Workspace, performance analytics, saved layouts, audited writes, import reconciliation and SQLite-aware backups.
 - **0.3.0**: estimation and effort lookup, workbook import.
 - See [CHANGELOG.md](CHANGELOG.md) for the full history.
@@ -191,6 +201,9 @@ npm run test:integration
 npm run build
 npm start
 npm run test:e2e
+npm run desktop
+npm run test:desktop
+npm run package:desktop
 ```
 
 ## Source repository rename
