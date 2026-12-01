@@ -27,6 +27,8 @@ function actor(r:FastifyRequest):User{return (r as RequestWithActor).actor;}
 function guardAdmin(r:FastifyRequest){if(!actor(r).is_admin)throw Object.assign(new Error('Admin access required'),{statusCode:403});}
 function canReadUser(r:FastifyRequest,userId:string){if(!actor(r).is_admin && actor(r).id!==userId)throw Object.assign(new Error('Cannot access another engineer'),{statusCode:403});}
 function httpError(message:string,statusCode=400){return Object.assign(new Error(message),{statusCode});}
+const APP_VERSION=(JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')) as {version:string}).version;
+
 app.setErrorHandler((err,req,reply)=>{
   req.log.error(err);
   const error=err as Error & {statusCode?:number};
@@ -40,7 +42,7 @@ app.addHook('preHandler',async (request)=>{
   if(!user)throw httpError('Please sign in',401);
   (request as RequestWithActor).actor=user;
 });
-app.get('/api/health',async()=>({status:'ok',app:'aventics-worktrack',version:'0.4.0'}));
+app.get('/api/health',async()=>({status:'ok',app:'aventics-worktrack',version:APP_VERSION}));
 app.post('/api/auth/login',async(req,reply)=>{
   if(!['aventics-timesheet','aventics-worktrack'].includes(String(req.headers['x-requested-with']||'')))throw httpError('Invalid request origin',403);
   const input=z.object({username:z.string().min(1).max(64),password:z.string().min(1).max(256)}).parse(req.body);
@@ -333,7 +335,7 @@ app.get('/api/template',async(req,reply)=>{
   const chosen=month||new Date().toISOString().slice(0,7);monthBounds(chosen);
   const wb=templateWorkbook(chosen);const buf=await wb.xlsx.writeBuffer();
   reply.header('Content-Type','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  reply.header('Content-Disposition','attachment; filename="aventics-timesheet-template.xlsx"');return reply.send(Buffer.from(buf));
+  reply.header('Content-Disposition','attachment; filename="aventics-worktrack-template.xlsx"');return reply.send(Buffer.from(buf));
 });
 app.get('/api/export',async(req,reply)=>{
   const input=z.object({mode:z.enum(['tasks','effort']),month:z.string().optional(),userId:z.string().optional()}).parse(req.query);

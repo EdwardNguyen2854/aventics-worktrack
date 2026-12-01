@@ -3,7 +3,7 @@
 Suite agent baseline: 2 (2026-11)
 
 - Component: `aventics.worktrack` · `app` · `incubating`
-- Version source of truth: root `package.json`, app package versions, `aventics.manifest.json`, `component.json`.
+- Version source of truth: root `package.json`, app package versions, `aventics.manifest.json`, `component.json`. The API reads `apps/server/package.json` at runtime and serves it from `/api/health`; the UI footer renders that value, so do not hardcode version strings.
 
 ## Read first
 
@@ -20,7 +20,7 @@ Suite agent baseline: 2 (2026-11)
 - **Annotations:** Tracking pin/highlight/text color preferences are scoped to the logged-in user, not team-wide changes.
 
 
-- **Web only**: React frontend served by Node API; never Electron.
+- **Web and desktop:** React frontend served by the Node API; an Electron desktop shell is permitted. Preserve standalone browser access. Electron renderers must use the API, never access SQLite directly, and must run with Node integration disabled, context isolation enabled, and sandboxing enabled.
 - Store all data on one configured internal server `DATA_ROOT`. The central catalog lives in `shared/`; engineer logs live in `users/{engineerId}/effort.sqlite`.
 - Never open SQLite DBs over SMB from multiple host machines. Only one API process writes databases.
 - Use stable `Task ID` as reference key; Task Tracking has 32 visible columns, with additive migrations for existing catalogs. Distinguish EX vs QC actual hours; never treat estimate as actual.
@@ -43,14 +43,18 @@ Suite agent baseline: 2 (2026-11)
 npm install
 npm run dev
 npm test
+npm run test:integration
 npm run typecheck
 npm run build
 npm start
+npm run desktop
+npm run test:desktop
 ```
 
 ## Release
 
 - Kind: `web`; production entry point `node apps/server/dist/index.js` behind reverse proxy.
+- An Electron desktop distribution is permitted as a separate app-owned package. Until implemented and verified, the existing descriptor remains `web`; do not claim desktop packaging or certification. Desktop clients connect to a configurable API endpoint and preserve the single-server DATA_ROOT and single-writer rules.
 - Node.js is still an external runtime in this development package; not yet a standalone certified portable distribution.
 - Future release must package Node runtime, hash artifact, preserve external DATA_ROOT, retain rollback version, and pass suite certification.
 - Always keep internal server paths and update destinations configurable.

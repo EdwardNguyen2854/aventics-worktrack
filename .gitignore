@@ -6,6 +6,17 @@ dist/
 !.env.example
 *.sqlite
 *.sqlite-*
+*.db
 data/
+backups/
+*.xlsx
+!docs/aventics-worktrack-template.xlsx
+*private*lookup*.json
+*.tgz
+*.zip
+test-results/
+playwright-report/
+blob-report/
 *.log
 .DS_Store
+.agents/

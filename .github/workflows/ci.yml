@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Domain tests
         run: npm test
       - name: TypeScript typecheck
@@ -30,10 +30,10 @@ jobs:
         run: npm run test:e2e
 
       - name: Pack source snapshot
-        if: github.ref == 'refs/heads/release/v0.4.0'
+        if: startsWith(github.ref, 'refs/heads/release/')
         run: git archive HEAD | gzip -9 > worktrack-source.tgz
       - name: Upload source snapshot
-        if: github.ref == 'refs/heads/release/v0.4.0'
+        if: startsWith(github.ref, 'refs/heads/release/')
         uses: actions/upload-artifact@v4
         with:
           name: worktrack-source

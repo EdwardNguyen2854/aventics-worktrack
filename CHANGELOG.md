@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Added an original WorkTrack calendar-and-clock application icon, Windows desktop shortcut script, and Product Scraper-style 32 px desktop menu with native caption buttons, sidebar toggle and page history. The browser shell remains unchanged.
+
+- Added a sandboxed Electron desktop shell and one-click Windows launcher, with configurable HTTPS API connection, local API reuse/startup, and API-only database access. Browser deployment remains supported; no packaged installer is claimed.
+- API processes now acquire a DATA_ROOT-specific loopback lease before opening SQLite, rejecting a second writer. Desktop startup monitors its owned API throughout the session and closes the shell if that API fails.
+
+- Sanitized the bundled template workbook and integration fixtures: example rows now use synthetic engineers (`engineer-a`/`engineer-b`) and task IDs (`9001-ex0001`) instead of internal identifiers.
+- Single-sourced the reported version from `apps/server/package.json`; `/api/health` and the UI footer no longer carry hardcoded version literals.
+- Corrected deployment guidance: production starts with `npm start`, `DATA_ROOT` must be absolute and server-local, and the deployment checklist now carries the SMB and repository-storage warnings.
+- Fixed the stale "outstanding safeguards" note in the data model (audit trails, concurrency checks and online backups ship in 0.4.0).
+- Added missing manifest capabilities (`audit.read`, `backup.manage`, `views.manage`, `tasks.alias`, `import.history`) and a descriptor `readyPath`; the descriptor URL now opens the UI.
+- Renamed exported workbooks and the template to `aventics-worktrack-*`; the template now reports the WorkTrack brand.
+- Expanded `.gitignore` to cover workbooks, private lookup JSON, backups, archives and Playwright output.
+- UI: corrected status semantics (`Completed` is neutral, `On hold` is a warning), restored light table headers, added empty states to the Timesheet grid and variance table, and tightened the logo-slot divider and supergraphic.
+- Added `test:integration` and CI now installs with `npm ci` from the committed lockfile; release packaging works for any `release/**` branch.
+
 ## 0.4.0 — 2026-11-17
 
 - Rebranded the application as **Aventics WorkTrack**. The GitHub repository rename remains a separate owner-admin action.

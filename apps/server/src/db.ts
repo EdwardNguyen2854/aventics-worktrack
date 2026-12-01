@@ -5,6 +5,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { safeSlug } from './domain.js';
 import { EXTRA_TASK_COLUMNS, TASK_WRITABLE_COLUMNS } from './task-fields.js';
+import {acquireDataRootLease} from './server-lock.js';
 
 export interface User { id:string; name:string; is_admin:number; active:number; created_at:string }
 export interface Task {
@@ -17,6 +18,8 @@ export interface Task {
 }
 export interface Entry { id:string; date:string; task_id:string; kind:string; role:string; hours:number; note:string; created_at:string; updated_at:string }
 export const DATA_ROOT=resolve(process.env.DATA_ROOT || './data');
+// Acquire ownership before opening any SQLite file, regardless of API port.
+await acquireDataRootLease(DATA_ROOT);
 const sharedPath=join(DATA_ROOT,'shared');
 mkdirSync(sharedPath,{recursive:true});
 export const central=new Database(join(sharedPath,'catalog.sqlite'));

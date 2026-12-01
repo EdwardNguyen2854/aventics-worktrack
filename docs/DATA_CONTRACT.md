@@ -1,4 +1,4 @@
-# Data contract v2 — Aventics Timesheet
+# Data contract v2 — Aventics WorkTrack
 
 ## Stable identity
 

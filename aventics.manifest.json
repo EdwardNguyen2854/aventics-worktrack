@@ -6,6 +6,8 @@
   "type": "app",
   "maturity": "incubating",
   "capabilities": [
+    "audit.read",
+    "backup.manage",
     "branding.upload",
     "estimation.apply",
     "estimation.read",
@@ -14,6 +16,8 @@
     "excel.full-import",
     "excel.import",
     "excel.preview",
+    "import.history",
+    "tasks.alias",
     "tasks.bulk-edit",
     "tasks.read",
     "tasks.write",
@@ -23,7 +27,8 @@
     "timesheet.write",
     "timesheet.year-view",
     "tracking.annotations",
-    "users.manage"
+    "users.manage",
+    "views.manage"
   ],
   "interfaces": {
     "web": true,

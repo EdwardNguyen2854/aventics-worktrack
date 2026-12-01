@@ -46,4 +46,4 @@ erDiagram
 
 ## Outstanding production safeguards
 
-Corporate SSO, edit audit trails, concurrency/revision handling, database online backup and restore, role policies, larger-year-grid performance tests and end-to-end import checks still require production hardening.
+Corporate SSO, independent penetration testing, a documented coordinated cross-file restore rehearsal and large real-data browser performance acceptance remain outstanding. v0.4.0 already provides task/entry audit tables, optimistic concurrency checks and per-file SQLite online backups.

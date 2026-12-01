@@ -8,6 +8,7 @@
     "apps/server/dist/index.js"
   ],
   "cwd": ".",
-  "url": "http://127.0.0.1:4177/api/health",
+  "url": "http://127.0.0.1:4177/",
+  "readyPath": "/api/health",
   "notes": "Development web descriptor. Node.js must be installed on the internal server. Configure a secure HTTPS reverse proxy and external DATA_ROOT."
 }

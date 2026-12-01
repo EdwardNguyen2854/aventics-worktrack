@@ -17,7 +17,7 @@ npm install
 npm run typecheck
 npm test
 npm run build
-npm run dev
+npm start
 ```
 
 On startup, v0.4.0 adds schema migration/audit/import/view tables to shared and engineer SQLite files. Existing task IDs and dated entries are preserved by the intended migration. Test on a copy before using production data.
@@ -36,14 +36,14 @@ On startup, v0.4.0 adds schema migration/audit/import/view tables to shared and 
 1. Stop the v0.4.0 API and all database writers.
 2. Restore the **entire coordinated pre-upgrade DATA_ROOT set** to its original paths, including the shared catalog and every engineer DB; do not mix restored and upgraded SQLite files.
 3. Check permissions and run SQLite integrity validation for each restored DB.
-4. Return to the last v0.3.0 source commit `5ed579fc53e6a19aaef74ee636acd879b5a87cc0` (or its tagged release), reinstall/build and restart.
+4. Return to the last v0.3.0 source commit `5ed579fc53e6a19aaef74ee636acd879b5a87cc0`, reinstall/build and restart.
 5. Compare record counts and the historical EX/QC totals before reopening editing.
 
 Note: The admin backup implementation copies SQLite files sequentially using SQLite's online backup API. Each individual file is consistent, but cross-file activity may happen between files. For precise restore, quiesce writers before backup or restore, and perform reconciliations. There is no one-click restoration in the web UI.
 
 ## Known limitations
 
-- `release/v0.4.0` CI uses a synthetic dataset, not the actual internal server database.
+- CI (`main` and `release/**`) uses a synthetic dataset, not the actual internal server database.
 - Corporate SSO, independent penetration testing, and large real-data performance tests are not yet complete.
 - The source repo currently remains named `aventics-timesheet` until the repository owner renames it through GitHub Settings.
 - Bulk imports across engineer SQLite files are journaled and backed up, but not one atomic transaction across all engineer databases.
